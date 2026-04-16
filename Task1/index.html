@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>DecodeLabs | Visual Architecture Studio — Frontend Foundation</title>
+    <meta name="description"
+        content="Industrial Training Kit — Project 1: Static Webpage Design. Semantic HTML, CSS Grid, Flexbox, Accessibility, and Pixel-perfect visual architecture.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Space+Grotesk:wght@400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="page-grid">
+        <header class="site-header">
+            <div class="container header__container">
+                <div class="brand">
+                    <a href="#" class="brand__link" aria-label="DecodeLabs home">
+                        <span class="brand__mark">⌘</span>
+                        <span class="brand__name">decode<span class="brand__highlight">labs</span></span>
+                    </a>
+                    <div class="brand__badge"></div>
+                </div>
+                <nav class="primary-nav" aria-label="Main navigation">
+                    <ul class="primary-nav__list">
+                        <li class="primary-nav__item"><a href="#blueprint" class="primary-nav__link">Blueprint</a></li>
+                        <li class="primary-nav__item"><a href="#methodology" class="primary-nav__link">Methodology</a>
+                        </li>
+                        <li class="primary-nav__item"><a href="#checklist" class="primary-nav__link">Checklist</a></li>
+                        <li class="primary-nav__item"><a href="#manifesto" class="primary-nav__link">Manifesto</a></li>
+                    </ul>
+                </nav>
+                <div class="header__meta">
+                    <span class="project-tag">P1 · STATIC FOUNDATION</span>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <section class="hero">
+                <div class="container hero__grid">
+                    <div class="hero__content">
+                        <div class="hero__kicker">INDUSTRIAL TRAINING KIT — BATCH 2026</div>
+                        <h1 class="hero__title">Visual Architecture &<br>Technical Integrity</h1>
+                        <p class="hero__description">The frontend is the only part of the system the user sees. Before
+                            dynamic logic, master semantic integrity, layout systems, and pixel-perfect foundations.
+                            This is the gatekeeper milestone.</p>
+                        <div class="hero__stats">
+                            <div class="stat-item">
+                                <span class="stat-item__value">IPO</span>
+                                <span class="stat-item__label">Engineering model</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-item__value">100%</span>
+                                <span class="stat-item__label">Semantic markup</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-item__value">A11Y</span>
+                                <span class="stat-item__label">WCAG 2.1 AA</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero__visual">
+                        <img src="https://placehold.co/600x600/0a0a2a/ffffff?text=VISUAL+ARCHITECTURE"
+                            alt="Abstract architectural grid representing frontend structure" width="540" height="540"
+                            class="hero__image" loading="eager">
+                        <div class="hero__grid-overlay"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="blueprint" class="section blueprint">
+                <div class="container">
+                    <div class="section__header">
+                        <span class="section__supertitle">1A · Information Architecture</span>
+                        <h2 class="section__title">The skeleton: machine readability</h2>
+                        <div class="section__divider"></div>
+                    </div>
+                    <div class="blueprint__grid">
+                        <article class="card card--semantic">
+                            <div class="card__icon">🏛️</div>
+                            <h3 class="card__title">Semantic Tags</h3>
+                            <p class="card__text"><code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>,
+                                <code>&lt;footer&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;nav&gt;</code> —
+                                each element describes content explicitly. One <code>&lt;h1&gt;</code> defines the
+                                document outline hierarchy.
+                            </p>
+                        </article>
+                        <article class="card card--sitemap">
+                            <div class="card__icon">🗺️</div>
+                            <h3 class="card__title">Sitemap vs Navigation</h3>
+                            <p class="card__text"><strong>Map → Structure</strong> : logical blueprint. <strong>Vehicle
+                                    → Navigation</strong> : tools for findability. Both implemented.</p>
+                        </article>
+                        <article class="card card--outline">
+                            <div class="card__icon">📐</div>
+                            <h3 class="card__title">Document Outline</h3>
+                            <p class="card__text">Heading hierarchy (h1 > h2 > h3) creates nested, scannable structure
+                                for assistive technologies.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section id="methodology" class="section methodology">
+                <div class="container">
+                    <div class="section__header section__header--center">
+                        <span class="section__supertitle">Engineering discipline</span>
+                        <h2 class="section__title">Separation of concerns · DRY principle</h2>
+                        <p class="section__subtitle">No inline styles. Modular styling via BEM. One source of truth.</p>
+                    </div>
+                    <div class="methodology__showcase">
+                        <div class="code-demo">
+                            <div class="code-demo__header">BEM Architecture — Fractal Scale</div>
+                            <pre class="code-demo__pre"><code>.button { padding: 1rem; border-radius: 4px; }  
+.button--primary { background: #3b82f6; }  
+.card__title { font-weight: 600; }</code></pre>
+                        </div>
+                        <div class="layout-demo">
+                            <div class="layout-demo__grid-demo">
+                                <div class="layout-demo__title">Grid: Page Structure</div>
+                                <div class="mini-grid"><span></span><span></span><span></span><span></span></div>
+                            </div>
+                            <div class="layout-demo__flex-demo">
+                                <div class="layout-demo__title">Flexbox: Component Alignment</div>
+                                <div class="mini-flex"><span></span><span></span><span></span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="methodology__principles">
+                        <div class="principle">
+                            <h3 class="principle__title">Grid for macro</h3>
+                            <p>Page-level scaffolding.</p>
+                        </div>
+                        <div class="principle">
+                            <h3 class="principle__title">Flexbox for micro</h3>
+                            <p>Component internal flow.</p>
+                        </div>
+                        <div class="principle">
+                            <h3 class="principle__title">DRY + Reusability</h3>
+                            <p>Component defined once, used everywhere.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section assets">
+                <div class="container assets__container">
+                    <div class="assets__content">
+                        <h2 class="assets__title">Assets as Data Objects</h2>
+                        <p class="assets__desc"><strong>Stability Metric:</strong> Explicit width & height prevent
+                            Cumulative Layout Shift (CLS).</p>
+                        <ul class="assets__list">
+                            <li>✓ AVIF / WebP formats with explicit dimensions</li>
+                            <li>✓ No layout reflow during loading</li>
+                        </ul>
+                    </div>
+                    <div class="assets__demo">
+                        <img src="https://placehold.co/320x200/1e293b/f8fafc?text=WebP+Ready" width="320" height="200"
+                            class="assets__img" loading="lazy">
+                        <div class="assets__caption">Reserved space — no CLS</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="checklist" class="section quality">
+                <div class="container">
+                    <div class="quality__grid">
+                        <div class="quality__card">
+                            <div class="quality__icon">♿</div>
+                            <h3 class="quality__title">A11Y: Accessibility Standards</h3>
+                            <p>Non-negotiable. Semantic HTML, keyboard navigable, sufficient color contrast.</p>
+                        </div>
+                        <div class="quality__card">
+                            <div class="quality__icon">✅</div>
+                            <h3 class="quality__title">The Quality Gate</h3>
+                            <p>Code does not ship until it passes W3C Validator and Lighthouse audit.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section checklist-battle">
+                <div class="container">
+                    <div class="checklist-battle__inner">
+                        <h2 class="checklist-battle__title">⚔️ Project 1: Requirements Checklist</h2>
+                        <div class="checklist-battle__grid">
+                            <ul class="checklist">
+                                <li>✔ Logical Sitemap defined first</li>
+                                <li>✔ Semantic tags: header, main, footer — one H1</li>
+                                <li>✔ External CSS only — DRY + BEM</li>
+                                <li>✔ Grid for macro, Flexbox for micro</li>
+                                <li>✔ Assets with explicit dimensions</li>
+                                <li>✔ Pass W3C Validator and Lighthouse</li>
+                            </ul>
+                            <div class="mandate-note">
+                                <p><strong>The Gatekeeper Rule:</strong> Access to dynamic logic locked until Visual
+                                    Architecture passes audit.</p>
+                                <span class="mandate-note__badge">DECODELABS ENGINEERING FOUNDATIONS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="manifesto" class="section manifesto">
+                <div class="container manifesto__container">
+                    <blockquote class="manifesto__quote">
+                        <p>“Build it well, for the frontend is the only part of the system the world will ever see.”</p>
+                        <cite>— The Architect’s Mandate, DecodeLabs</cite>
+                    </blockquote>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container footer__container">
+                <div class="footer__brand">
+                    <span class="footer__logo">⌘ decode<span class="footer__highlight">labs</span></span>
+                    <p class="footer__tagline">Engineering Foundations — Industrial Training Kit 2026</p>
+                </div>
+                <div class="footer__contact">
+                    <h4 class="footer__heading">Connect</h4>
+                    <address class="footer__address">
+                        <a href="tel:+918933006408" class="footer__link">+91 89330 06408</a><br>
+                        <a href="mailto:decodelabs.tech@gmail.com"
+                            class="footer__link">decodelabs.tech@gmail.com</a><br>
+                        <span>Greater Lucknow, India</span>
+                    </address>
+                </div>
+                <div class="footer__credits">
+                    <p>© 2026 DecodeLabs — Project 1: Static Webpage Design</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

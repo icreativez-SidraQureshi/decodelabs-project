@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>BuildFast | Create Websites Without The Stress</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --surface: #f8fafc;
+            --card-bg: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --border: #e2e8f0;
+            --accent: #f43f5e;
+            --gradient: linear-gradient(135deg, #f43f5e, #8b5cf6);
+            --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 20px 35px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        body.dark {
+            --bg: #0f0f1a;
+            --surface: #1a1a2e;
+            --card-bg: #1e1e32;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --border: #2d2d44;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            transition: background 0.3s ease, color 0.2s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            animation: fadeSlideUp 0.6s ease forwards;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .theme-toggle {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            width: 42px;
+            border-radius: 50%;
+            color: var(--accent);
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 3rem;
+            padding: 5rem 0 4rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(244, 63, 94, 0.12);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin: 1.5rem 0;
+            line-height: 1.6;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            padding: 0.8rem 2rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            transition: all 0.25s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.05);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 1.5px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 2rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 3rem;
+            background: var(--surface);
+            border-radius: 2rem;
+            margin: 2rem auto;
+            border: 1px solid var(--border);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .features-grid,
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card,
+        .tool-card,
+        .testimonial-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .feature-card:hover,
+        .tool-card:hover,
+        .testimonial-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent);
+        }
+
+        .feature-card i,
+        .tool-card i {
+            font-size: 2.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .url-input-group {
+            display: flex;
+            gap: 0.7rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .url-input-group input,
+        .builder-form input,
+        .builder-form textarea {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            font-family: inherit;
+            color: var(--text-primary);
+        }
+
+        .preview-result,
+        .live-website-preview {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            border: 1px solid var(--border);
+            min-height: 140px;
+        }
+
+        .testimonials {
+            background: var(--surface);
+            padding: 5rem 0;
+            border-radius: 2rem;
+            margin: 2rem 0;
+        }
+
+        footer {
+            background: var(--surface);
+            text-align: center;
+            padding: 2.5rem;
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .container {
+                padding: 0 1.2rem;
+            }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: var(--accent);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 500;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo" onclick="location.reload()">⚡ BuildFast</div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#features">Features</a>
+            <a href="#tools">Tools</a>
+            <a href="#testimonials">Reviews</a>
+            <button class="theme-toggle" id="themeToggle">🌙</button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="container">
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="hero-badge"><i class="fas fa-bolt"></i> launch in minutes</div>
+                    <h1>Stop overthinking.<br>Start building.</h1>
+                    <p>Simple tools that actually work. Preview any link, build a mini website, and get things done.</p>
+                    <div class="btn-group">
+                        <button class="btn-primary" id="exploreToolsBtn"><i class="fas fa-rocket"></i> Try the
+                            tools</button>
+                        <button class="btn-secondary" id="contactScrollBtn"><i class="fas fa-comment"></i> See
+                            stories</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://media.giphy.com/media/L8K62iTDkzGX6/giphy.gif" alt="building websites">
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="stat1">0</div>
+                    <p>websites launched</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="stat2">0</div>
+                    <p>happy builders</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="stat3">0</div>
+                    <p>cups of coffee</p>
+                </div>
+            </div>
+        </div>
+
+        <section id="features" class="container features">
+            <h2 class="section-title">Why people stick around</h2>
+            <p class="section-subtitle">Because we actually care about your time</p>
+            <div class="features-grid">
+                <div class="feature-card"><i class="fas fa-clock"></i>
+                    <h3>Save hours of work</h3>
+                    <p>Preview URLs instantly without opening new tabs.</p>
+                </div>
+                <div class="feature-card"><i class="fas fa-mouse-pointer"></i>
+                    <h3>Click, type, done</h3>
+                    <p>Our website builder is so simple you'll wonder why others make it complicated.</p>
+                </div>
+                <div class="feature-card"><i class="fas fa-moon"></i>
+                    <h3>Your eyes deserve rest</h3>
+                    <p>Dark mode that actually looks good. Switch anytime.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tools" class="container tools-section">
+            <h2 class="section-title">🛠️ Two tools. Infinite possibilities.</h2>
+            <p class="section-subtitle">Free. Fast. Actually useful.</p>
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <i class="fas fa-glasses"></i>
+                    <h3>Link Peek</h3>
+                    <p>Paste any URL and see what's inside before clicking.</p>
+                    <div class="url-input-group">
+                        <input type="text" id="urlInput" placeholder="https://example.com/article"
+                            value="https://news.ycombinator.com">
+                        <button class="btn-primary" id="previewBtn"><i class="fas fa-eye"></i> Peek inside</button>
+                    </div>
+                    <div id="previewResult" class="preview-result">
+                        <div style="opacity:0.6;"><i class="fas fa-link"></i> Paste a link above and click "Peek inside"
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tool-card">
+                    <i class="fas fa-magic"></i>
+                    <h3>Mini Site Creator</h3>
+                    <p>Type your title, add text, pick a color. Click generate. Copy or download the HTML.</p>
+                    <div class="builder-form">
+                        <input type="text" id="siteTitle" placeholder="Your site name" value="My Corner of the Web">
+                        <textarea id="siteDesc" rows="2"
+                            placeholder="Write something...">Hey there! I built this in under a minute. No stress, no drama.</textarea>
+                        <input type="text" id="siteColor" placeholder="Pick a color (hex)" value="#f43f5e">
+                        <button class="btn-primary" id="generateSiteBtn"><i class="fas fa-sync-alt"></i> Generate
+                            preview</button>
+                    </div>
+                    <div id="liveWebsitePreview" class="live-website-preview">
+                        <div style="opacity:0.6;"><i class="fas fa-code"></i> Your creation will show up here</div>
+                    </div>
+                    <div style="margin-top: 1rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn-secondary" id="copyHtmlBtn"><i class="far fa-copy"></i> Copy HTML</button>
+                        <button class="btn-secondary" id="downloadHtmlBtn"><i class="fas fa-download"></i> Download
+                            .html</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="testimonials">
+            <div class="container">
+                <h2 class="section-title">💬 What people actually say</h2>
+                <p class="section-subtitle">Real feedback from real users</p>
+                <div class="features-grid">
+                    <div class="testimonial-card"><i class="fas fa-star" style="color: #fbbf24;"></i>
+                        <p>"The URL preview tool saved me from clicking so many clickbait links. Worth it just for
+                            that."</p>
+                        <h4>— Dhruv, Mumbai</h4>
+                    </div>
+                    <div class="testimonial-card"><i class="fas fa-star" style="color: #fbbf24;"></i>
+                        <p>"Built my personal landing page in 4 minutes. My team thought I hired a designer."</p>
+                        <h4>— Neha, Bangalore</h4>
+                    </div>
+                    <div class="testimonial-card"><i class="fas fa-star" style="color: #fbbf24;"></i>
+                        <p>"The dark mode is clean, the tools actually work, and no one asked for my credit card."</p>
+                        <h4>— Akash, Delhi</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Built with <i class="fas fa-heart" style="color: #f43f5e;"></i> for people who just want things to work</p>
+        <p style="margin-top: 0.7rem;">© 2025 BuildFast — Simple tools for the modern web</p>
+    </footer>
+    <div id="toastMsg" class="toast"></div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const setTheme = (isDark) => {
+            if (isDark) {
+                document.body.classList.add('dark');
+                themeToggle.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.classList.remove('dark');
+                themeToggle.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            }
+        };
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') setTheme(true);
+        else if (savedTheme === 'light') setTheme(false);
+        else if (window.matchMedia('(prefers-color-scheme: dark)').matches) setTheme(true);
+        else setTheme(false);
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.body.classList.contains('dark');
+            setTheme(!isDark);
+            showToast(`${!isDark ? '🌙 Dark mode' : '☀️ Light mode'} on`, 1500);
+        });
+
+        function showToast(msg, duration) {
+            const toast = document.getElementById('toastMsg');
+            toast.textContent = msg;
+            toast.style.opacity = '1';
+            setTimeout(() => { toast.style.opacity = '0'; }, duration);
+        }
+
+        const counters = [
+            { el: document.getElementById('stat1'), target: 3150, current: 0, inc: 52 },
+            { el: document.getElementById('stat2'), target: 2840, current: 0, inc: 47 },
+            { el: document.getElementById('stat3'), target: 12500, current: 0, inc: 208 }
+        ];
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    counters.forEach(c => {
+                        const update = () => {
+                            if (c.current < c.target) {
+                                c.current += c.inc;
+                                if (c.current > c.target) c.current = c.target;
+                                c.el.textContent = c.current.toLocaleString();
+                                requestAnimationFrame(update);
+                            }
+                        };
+                        update();
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.4 });
+
+        statsObserver.observe(document.querySelector('.stats'));
+
+        const fadeElements = document.querySelectorAll('.feature-card, .tool-card, .testimonial-card');
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('fade-up');
+                    fadeObserver.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        fadeElements.forEach(el => fadeObserver.observe(el));
+
+        async function fetchMetadata(url) {
+            let cleanUrl = url.trim();
+            if (!cleanUrl.startsWith('http')) cleanUrl = 'https://' + cleanUrl;
+            const proxy = `https://api.allorigins.win/raw?url=${encodeURIComponent(cleanUrl)}`;
+            const res = await fetch(proxy);
+            if (!res.ok) throw new Error('Fetch failed');
+            const html = await res.text();
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(html, 'text/html');
+            let title = doc.querySelector('meta[property="og:title"]')?.getAttribute('content') ||
+                doc.querySelector('title')?.innerText || cleanUrl;
+            let description = doc.querySelector('meta[property="og:description"]')?.getAttribute('content') ||
+                doc.querySelector('meta[name="description"]')?.getAttribute('content') || "No description found.";
+            let favicon = doc.querySelector('link[rel="icon"]')?.getAttribute('href') ||
+                doc.querySelector('link[rel="shortcut icon"]')?.getAttribute('href') ||
+                `https://www.google.com/s2/favicons?domain=${new URL(cleanUrl).hostname}`;
+            if (favicon && favicon.startsWith('/')) favicon = new URL(favicon, cleanUrl).href;
+            return { title, description, favicon, url: cleanUrl };
+        }
+
+        const previewBtn = document.getElementById('previewBtn');
+        const urlInput = document.getElementById('urlInput');
+        const previewDiv = document.getElementById('previewResult');
+
+        previewBtn.addEventListener('click', async () => {
+            const url = urlInput.value.trim();
+            if (!url) {
+                previewDiv.innerHTML = '<div style="color:#f43f5e;">Please paste a URL</div>';
+                return;
+            }
+            previewDiv.innerHTML = '<div><i class="fas fa-spinner fa-pulse"></i> Fetching...</div>';
+            try {
+                const data = await fetchMetadata(url);
+                previewDiv.innerHTML = `
+                    <div style="display:flex; gap:12px;">
+                        <img src="${escapeHtml(data.favicon)}" width="36" height="36" onerror="this.style.display='none'" style="border-radius:8px;">
+                        <div>
+                            <strong>${escapeHtml(data.title)}</strong><br>
+                            <small style="color:var(--accent);">${escapeHtml(data.url)}</small>
+                            <p style="margin-top:8px;">${escapeHtml(data.description)}</p>
+                        </div>
+                    </div>
+                `;
+            } catch (err) {
+                previewDiv.innerHTML = `<div style="color:#f43f5e;">Could not fetch details</div>`;
+            }
+        });
+
+        function buildSite(title, desc, color) {
+            const safeTitle = escapeHtml(title) || 'My Site';
+            const safeDesc = escapeHtml(desc) || 'Built with BuildFast';
+            const validColor = /^#([0-9A-F]{3}){1,2}$/i.test(color) ? color : '#f43f5e';
+            return `<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${safeTitle}</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:system-ui;background:linear-gradient(135deg, #fef2f2, #f3e8ff);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1.5rem;}
+.card{max-width:550px;background:white;border-radius:2rem;box-shadow:0 20px 35px -10px rgba(0,0,0,0.15);}
+.bar{height:8px;background:${validColor};}
+.content{padding:2rem;}
+h1{font-size:2rem;color:#1e293b;margin-bottom:0.8rem;}
+p{color:#475569;line-height:1.6;margin-bottom:1.5rem;}
+.btn{background:${validColor};color:white;padding:0.7rem 1.8rem;border-radius:2rem;border:none;cursor:pointer;}
+footer{margin-top:1.5rem;font-size:0.75rem;color:#94a3b8;text-align:center;}
+</style>
+</head>
+<body>
+<div class="card"><div class="bar"></div><div class="content"><h1>✨ ${safeTitle}</h1><p>${safeDesc}</p><button class="btn" id="clickBtn">Say hello 👋</button><footer>Made with BuildFast</footer></div></div>
+<script>document.getElementById('clickBtn')?.addEventListener('click',()=>{alert('You built this! 🎉');});<\/script>
+</body>
+</html>`;
+        }
+
+        let currentHtml = '';
+
+        function updatePreview() {
+            const title = document.getElementById('siteTitle').value;
+            const desc = document.getElementById('siteDesc').value;
+            const color = document.getElementById('siteColor').value;
+            const html = buildSite(title, desc, color);
+            currentHtml = html;
+            const container = document.getElementById('liveWebsitePreview');
+            container.innerHTML = '';
+            const iframe = document.createElement('iframe');
+            iframe.style.width = '100%';
+            iframe.style.border = 'none';
+            iframe.style.borderRadius = '0.8rem';
+            iframe.style.background = 'white';
+            iframe.style.height = '300px';
+            container.appendChild(iframe);
+            iframe.srcdoc = html;
+        }
+
+        document.getElementById('generateSiteBtn').addEventListener('click', () => {
+            updatePreview();
+            showToast('✨ Preview updated', 1200);
+        });
+
+        document.getElementById('copyHtmlBtn').addEventListener('click', async () => {
+            if (!currentHtml) { showToast('Generate a website first', 1500); return; }
+            await navigator.clipboard.writeText(currentHtml);
+            showToast('✅ Copied!', 1200);
+        });
+
+        document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
+            if (!currentHtml) { showToast('Generate a website first', 1500); return; }
+            const blob = new Blob([currentHtml], { type: 'text/html' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'my-website.html';
+            link.click();
+            URL.revokeObjectURL(link.href);
+            showToast('📁 Downloaded', 1200);
+        });
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, m => {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            previewBtn.click();
+            updatePreview();
+            document.getElementById('contactScrollBtn')?.addEventListener('click', () => {
+                document.getElementById('testimonials').scrollIntoView({ behavior: 'smooth' });
+            });
+            document.getElementById('exploreToolsBtn')?.addEventListener('click', () => {
+                document.getElementById('tools').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+
+</html>

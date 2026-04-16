@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>DecodeLabs | Interactive Control Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f5f7fb;
+            --bg-surface: #ffffff;
+            --text-primary: #1a1f2e;
+            --text-secondary: #5a6470;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-soft: #eef2ff;
+            --border: #e4e7ec;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --transition: all 0.2s ease;
+        }
+
+        body.dark {
+            --bg-primary: #0f1117;
+            --bg-surface: #1a1d2b;
+            --text-primary: #edf2f8;
+            --text-secondary: #9ca3af;
+            --accent: #60a5fa;
+            --accent-hover: #3b82f6;
+            --accent-soft: #1e293b;
+            --border: #2d3748;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+            line-height: 1.5;
+            transition: background 0.3s ease, color 0.2s ease;
+            min-height: 100vh;
+        }
+
+        /* Container */
+        .app {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .logo p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 2rem;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.02);
+            border-color: var(--accent);
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-surface);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1.2;
+        }
+
+        /* Control Section */
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.75rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .control-panel {
+            background: var(--bg-surface);
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .panel-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Button Group */
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.75rem;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+            background: var(--accent-soft);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        /* Dynamic Content Area */
+        .dynamic-area {
+            background: var(--bg-surface);
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            margin-bottom: 2.5rem;
+        }
+
+        .message-box {
+            background: var(--accent-soft);
+            border-radius: 1rem;
+            padding: 1.25rem;
+            margin-top: 1rem;
+            border-left: 4px solid var(--accent);
+            transition: var(--transition);
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .gallery-item {
+            background: var(--accent-soft);
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            border-color: var(--accent);
+        }
+
+        .gallery-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Toggle Switch */
+        .toggle-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .toggle-switch {
+            width: 48px;
+            height: 26px;
+            background: var(--border);
+            border-radius: 50px;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.2s;
+        }
+
+        .toggle-switch.active {
+            background: var(--accent);
+        }
+
+        .toggle-knob {
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+            left: 3px;
+            transition: transform 0.2s;
+        }
+
+        .toggle-switch.active .toggle-knob {
+            transform: translateX(22px);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .app {
+                padding: 1rem;
+            }
+
+            .stat-value {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <h1>◢ DecodeLabs · Control Core</h1>
+                <p>Interactive nervous system · IPO loop engineering</p>
+            </div>
+            <button class="theme-toggle" id="js-themeToggle" aria-label="Switch theme">
+                <span>🌙</span>
+                <span>Dark mode</span>
+            </button>
+        </div>
+
+        <!-- Stats: Real-time state indicators -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">📊 Interaction counter</div>
+                <div class="stat-value" id="js-interactionCount">0</div>
+                <div style="font-size: 0.75rem; margin-top: 0.5rem;">total events processed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">🎚️ Toggle state</div>
+                <div class="stat-value" id="js-toggleStatus">OFF</div>
+                <div style="font-size: 0.75rem;">feature flag</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">⚡ Last action</div>
+                <div class="stat-value" id="js-lastAction" style="font-size: 1.2rem;">—</div>
+            </div>
+        </div>
+
+        <!-- Main interactive controls -->
+        <div class="controls-grid">
+            <!-- Counter panel -->
+            <div class="control-panel">
+                <div class="panel-title">🔢 Counter module</div>
+                <div style="font-size: 2rem; font-weight: 700; margin: 0.5rem 0;" id="js-counterValue">0</div>
+                <div class="button-group">
+                    <button class="btn btn-primary" data-action="increment">+ Increment</button>
+                    <button class="btn" data-action="decrement">- Decrement</button>
+                    <button class="btn" data-action="reset">⟳ Reset</button>
+                </div>
+            </div>
+
+            <!-- Toggle / Switch panel -->
+            <div class="control-panel">
+                <div class="panel-title">⏻ Feature flag</div>
+                <div class="toggle-wrapper">
+                    <span>Enable notifications</span>
+                    <div class="toggle-switch" id="js-featureToggle">
+                        <div class="toggle-knob"></div>
+                    </div>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-secondary);" id="js-toggleMessage">
+                    Notifications are disabled
+                </p>
+            </div>
+
+            <!-- Quick actions -->
+            <div class="control-panel">
+                <div class="panel-title">⚡ Quick triggers</div>
+                <div class="button-group">
+                    <button class="btn" id="js-showAlertBtn">Show greeting</button>
+                    <button class="btn" id="js-clearMessagesBtn">Clear updates</button>
+                </div>
+                <div style="margin-top: 1rem; font-size: 0.85rem;" id="js-quickFeedback"></div>
+            </div>
+        </div>
+
+        <!-- Dynamic content update zone (DOM mutation) -->
+        <div class="dynamic-area">
+            <div class="section-title">
+                <span>📝</span> Live message bus
+            </div>
+            <div class="button-group" style="margin-bottom: 1rem;">
+                <button class="btn" id="js-addMessageBtn">➕ Add system message</button>
+                <button class="btn" id="js-clearAllMessages">🗑️ Clear all</button>
+            </div>
+            <div id="js-messageContainer">
+                <div class="message-box">
+                    💡 Click any button — messages appear here dynamically.
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic gallery (interactive elements) -->
+        <div class="dynamic-area">
+            <div class="section-title">
+                <span>🖼️</span> Interactive library
+                <span style="font-size: 0.75rem; font-weight: normal;">(click any item)</span>
+            </div>
+            <div class="gallery" id="js-gallery">
+                <!-- JS will inject gallery items -->
+            </div>
+            <div id="js-galleryFeedback" style="margin-top: 1rem; font-style: italic; color: var(--text-secondary);">
+            </div>
+        </div>
+
+        <div class="footer">
+            DecodeLabs · Project 3: Interactive Web Elements · DOM manipulation · Event-driven architecture
+        </div>
+    </div>
+
+    <script>
+        // ========== STATE MANAGEMENT ==========
+        let interactionCount = 0;
+        let counter = 0;
+        let featureFlagActive = false;
+        let messages = [];
+
+        // DOM references (using js- prefix for hooks)
+        const elements = {
+            interactionSpan: document.getElementById('js-interactionCount'),
+            toggleStatusSpan: document.getElementById('js-toggleStatus'),
+            lastActionSpan: document.getElementById('js-lastAction'),
+            counterDisplay: document.getElementById('js-counterValue'),
+            featureToggleBtn: document.getElementById('js-featureToggle'),
+            toggleMessage: document.getElementById('js-toggleMessage'),
+            messageContainer: document.getElementById('js-messageContainer'),
+            quickFeedback: document.getElementById('js-quickFeedback'),
+            galleryFeedback: document.getElementById('js-galleryFeedback')
+        };
+
+        // Helper: update interaction counter and last action display
+        function recordInteraction(actionName) {
+            interactionCount++;
+            elements.interactionSpan.textContent = interactionCount;
+            elements.lastActionSpan.textContent = actionName;
+        }
+
+        // Helper: add a dynamic message (safe textContent)
+        function addSystemMessage(content, type = 'info') {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'message-box';
+            // Safe text injection
+            const textSpan = document.createElement('span');
+            textSpan.textContent = content;
+            msgDiv.appendChild(textSpan);
+
+            // optional small delete button per message
+            const delBtn = document.createElement('button');
+            delBtn.textContent = '✖';
+            delBtn.style.marginLeft = '12px';
+            delBtn.style.padding = '2px 8px';
+            delBtn.style.borderRadius = '20px';
+            delBtn.style.border = 'none';
+            delBtn.style.cursor = 'pointer';
+            delBtn.style.background = 'var(--border)';
+            delBtn.style.fontSize = '0.7rem';
+            delBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                msgDiv.remove();
+                recordInteraction('delete message');
+            });
+            msgDiv.appendChild(delBtn);
+
+            elements.messageContainer.appendChild(msgDiv);
+            recordInteraction(`added: ${content.substring(0, 30)}`);
+        }
+
+        function clearAllMessages() {
+            while (elements.messageContainer.firstChild) {
+                elements.messageContainer.removeChild(elements.messageContainer.firstChild);
+            }
+            // add placeholder empty state
+            const emptyMsg = document.createElement('div');
+            emptyMsg.className = 'message-box';
+            emptyMsg.textContent = '📭 No messages. Use "Add system message" to start.';
+            elements.messageContainer.appendChild(emptyMsg);
+            recordInteraction('cleared all messages');
+        }
+
+        // Update UI based on feature flag state
+        function applyFeatureFlagUI() {
+            if (featureFlagActive) {
+                elements.toggleStatusSpan.textContent = 'ON';
+                elements.toggleMessage.textContent = '✅ Notifications active — you will receive real-time updates.';
+                if (elements.featureToggleBtn) {
+                    elements.featureToggleBtn.classList.add('active');
+                }
+            } else {
+                elements.toggleStatusSpan.textContent = 'OFF';
+                elements.toggleMessage.textContent = '⛔ Notifications disabled. Toggle the switch to enable.';
+                if (elements.featureToggleBtn) {
+                    elements.featureToggleBtn.classList.remove('active');
+                }
+            }
+        }
+
+        // Counter sync
+        function updateCounterUI() {
+            elements.counterDisplay.textContent = counter;
+        }
+
+        // ========== EVENT HANDLERS & IPO LOOP ==========
+        function handleIncrement() {
+            counter++;
+            updateCounterUI();
+            recordInteraction('counter ++');
+            if (featureFlagActive) {
+                addSystemMessage(`Counter increased to ${counter}`, 'update');
+            }
+        }
+
+        function handleDecrement() {
+            counter--;
+            updateCounterUI();
+            recordInteraction('counter --');
+            if (featureFlagActive) {
+                addSystemMessage(`Counter decreased to ${counter}`, 'update');
+            }
+        }
+
+        function handleReset() {
+            counter = 0;
+            updateCounterUI();
+            recordInteraction('counter reset');
+            if (featureFlagActive) {
+                addSystemMessage(`Counter has been reset to zero.`, 'reset');
+            }
+        }
+
+        function toggleFeatureFlag() {
+            featureFlagActive = !featureFlagActive;
+            applyFeatureFlagUI();
+            recordInteraction(`feature flag → ${featureFlagActive ? 'ON' : 'OFF'}`);
+            addSystemMessage(`Feature flag ${featureFlagActive ? 'enabled' : 'disabled'}`, 'toggle');
+        }
+
+        function showGreeting() {
+            const greetings = ['Hello, engineer!', 'DOM ready.', 'IPO cycle active.', 'Clean interaction.'];
+            const randomGreet = greetings[Math.floor(Math.random() * greetings.length)];
+            elements.quickFeedback.textContent = `✨ ${randomGreet}`;
+            recordInteraction('greeting shown');
+            setTimeout(() => {
+                if (elements.quickFeedback.textContent.includes(randomGreet)) {
+                    elements.quickFeedback.textContent = '';
+                }
+            }, 2000);
+        }
+
+        function handleClearQuick() {
+            elements.quickFeedback.textContent = '🧹 Cleared.';
+            recordInteraction('quick clear');
+            setTimeout(() => {
+                if (elements.quickFeedback.textContent === '🧹 Cleared.') {
+                    elements.quickFeedback.textContent = '';
+                }
+            }, 1500);
+        }
+
+        // Gallery data
+        const galleryItems = [
+            { emoji: '⚡', name: 'Lightning', desc: 'Fast response' },
+            { emoji: '🧠', name: 'Nervous system', desc: 'State memory' },
+            { emoji: '🔄', name: 'IPO loop', desc: 'Input → Process → Output' },
+            { emoji: '🎛️', name: 'Control panel', desc: 'Interactive toggles' },
+            { emoji: '📡', name: 'Event listener', desc: 'Signal receiver' },
+            { emoji: '💾', name: 'Local state', desc: 'Volatile memory' }
+        ];
+
+        function buildGallery() {
+            const galleryContainer = document.getElementById('js-gallery');
+            if (!galleryContainer) return;
+            galleryContainer.innerHTML = '';
+            galleryItems.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'gallery-item';
+                card.setAttribute('data-gallery-id', idx);
+                card.innerHTML = `
+                    <div class="gallery-emoji">${item.emoji}</div>
+                    <div style="font-weight: 600;">${item.name}</div>
+                    <div style="font-size: 0.7rem;">${item.desc}</div>
+                `;
+                card.addEventListener('click', () => {
+                    recordInteraction(`gallery: ${item.name}`);
+                    elements.galleryFeedback.textContent = `🔍 Selected: ${item.name} — ${item.desc}`;
+                    // dynamic visual class toggle (classList.toggle example)
+                    card.classList.toggle('is-active');
+                    setTimeout(() => {
+                        if (elements.galleryFeedback.textContent.includes(item.name)) {
+                            // fade style optional
+                        }
+                    }, 1800);
+                    // additional dynamic DOM update
+                    addSystemMessage(`📌 Gallery interaction: ${item.name} selected`, 'gallery');
+                });
+                galleryContainer.appendChild(card);
+            });
+        }
+
+        // dark mode with classList.toggle + localstorage persistence
+        function initTheme() {
+            const savedTheme = localStorage.getItem('decodelabs-theme');
+            const htmlBody = document.body;
+            if (savedTheme === 'dark') {
+                htmlBody.classList.add('dark');
+            } else {
+                htmlBody.classList.remove('dark');
+            }
+            const themeBtn = document.getElementById('js-themeToggle');
+            if (themeBtn) {
+                themeBtn.addEventListener('click', () => {
+                    document.body.classList.toggle('dark');
+                    const isDark = document.body.classList.contains('dark');
+                    localStorage.setItem('decodelabs-theme', isDark ? 'dark' : 'light');
+                    recordInteraction(`theme toggled → ${isDark ? 'dark' : 'light'}`);
+                    addSystemMessage(`🌓 Theme switched to ${isDark ? 'dark' : 'light'} mode`, 'theme');
+                });
+            }
+        }
+
+        // ========== SETUP EVENT LISTENERS ==========
+        function attachEventListeners() {
+            // Counter buttons (using data attributes)
+            const incBtn = document.querySelector('[data-action="increment"]');
+            const decBtn = document.querySelector('[data-action="decrement"]');
+            const resetBtn = document.querySelector('[data-action="reset"]');
+            if (incBtn) incBtn.addEventListener('click', handleIncrement);
+            if (decBtn) decBtn.addEventListener('click', handleDecrement);
+            if (resetBtn) resetBtn.addEventListener('click', handleReset);
+
+            // Feature toggle
+            if (elements.featureToggleBtn) {
+                elements.featureToggleBtn.addEventListener('click', toggleFeatureFlag);
+            }
+
+            // Quick actions
+            const showAlert = document.getElementById('js-showAlertBtn');
+            const clearMsgs = document.getElementById('js-clearMessagesBtn');
+            if (showAlert) showAlert.addEventListener('click', showGreeting);
+            if (clearMsgs) clearMsgs.addEventListener('click', handleClearQuick);
+
+            // Dynamic message handlers
+            const addMsgBtn = document.getElementById('js-addMessageBtn');
+            const clearAllMsgBtn = document.getElementById('js-clearAllMessages');
+            if (addMsgBtn) {
+                addMsgBtn.addEventListener('click', () => {
+                    const messageText = `[${new Date().toLocaleTimeString()}] System event · counter = ${counter}`;
+                    addSystemMessage(messageText);
+                });
+            }
+            if (clearAllMsgBtn) {
+                clearAllMsgBtn.addEventListener('click', clearAllMessages);
+            }
+        }
+
+        // additional initialization: set default toggle UI
+        function initializeState() {
+            updateCounterUI();
+            applyFeatureFlagUI();
+            recordInteraction('page loaded · DOM ready');
+            // add initial welcome message (dynamic, no innerHTML risk)
+            clearAllMessages();  // sets placeholder
+            addSystemMessage('🚀 Interface online. IPO loop active. Use buttons to mutate state.');
+            buildGallery();
+        }
+
+        // start everything
+        function main() {
+            initTheme();
+            attachEventListeners();
+            initializeState();
+        }
+
+        main();
+    </script>
+</body>
+
+</html>
